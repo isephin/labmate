@@ -1,0 +1,8 @@
+TC-01 PASS: Keyboard stock = 8
+TC-02 PASS: Insufficient stock; mouse stock = 15
+TC-03 PASS: Keyboard stock = 10; status Returned
+TC-04 PASS: Student name and student ID are required
+TC-05 PASS: Duplicate return rejected; stock = 10
+Extra PASS: Invalid quantities rejected without recording transactions
+
+Browser DOM checks previously passed on the redesigned interface with an in-memory localStorage test double. Actual browser restart persistence was not verified.

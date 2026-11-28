@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const { freshState, borrowEquipment, returnEquipment } = require('../app.js');
+const s = freshState();
+const t = borrowEquipment(s,'Juan Dela Cruz','2026-00123','EQ001',2);
+assert.equal(s.equipment[0].available,8); console.log('TC-01 PASS: Keyboard stock = 8');
+assert.throws(()=>borrowEquipment(s,'Juan','2026-00123','EQ002',20),/Insufficient stock/); assert.equal(s.equipment[1].available,15);console.log('TC-02 PASS: Insufficient stock; mouse stock = 15');
+returnEquipment(s,t.id);assert.equal(s.equipment[0].available,10);assert.equal(t.status,'Returned');console.log('TC-03 PASS: Keyboard stock = 10; status Returned');
+assert.throws(()=>borrowEquipment(s,' ','2026-00123','EQ001',1),/required/);console.log('TC-04 PASS: Student name and student ID are required');
+assert.throws(()=>returnEquipment(s,t.id),/already been returned/);assert.equal(s.equipment[0].available,10);console.log('TC-05 PASS: Duplicate return rejected; stock = 10');
+for(const q of [0,-1,1.5,NaN]) assert.throws(()=>borrowEquipment(s,'Juan','1','EQ001',q),/positive whole/);
+assert.equal(s.transactions.length,1);console.log('Extra PASS: Invalid quantities rejected without recording transactions');
