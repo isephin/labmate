@@ -2,6 +2,23 @@
 
 A small, single-custodian web application built with HTML, CSS and JavaScript. No installation or external libraries required for the app.
 
+## Screenshots
+
+### Equipment inventory
+View the five equipment types and their available stock.
+
+![Labmate equipment inventory](screenshots/inventory.png)
+
+### Borrow equipment
+Record the student name, student ID, equipment, and quantity.
+
+![Labmate borrowing form](screenshots/borrow.png)
+
+### Borrowing transactions
+Monitor active loans, view their status, and process full returns.
+
+![Labmate transaction records](screenshots/records.png)
+
 ## Run
 1. Extract the ZIP.
 2. Open `index.html` in Chrome, Edge, or Firefox. For more predictable browser storage, open a terminal in the project folder and run `python3 -m http.server 8000`, then open http://localhost:8000.
@@ -20,6 +37,3 @@ Browser localStorage stores all inventory and transaction data under `lab-borrow
 ## Prototype
 Figma: https://www.figma.com/design/dBl1dCx8tecOOsghQKwRmE
 The prototype demonstrates screen navigation and an example record. The web application performs actual borrowing and returns.
-
-## GitHub
-The source is local; no repository was created or pushed. To publish, create a repository in your GitHub account and upload the project files yourself if required.
